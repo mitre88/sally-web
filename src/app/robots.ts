@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://sally-app.vercel.app/sitemap.xml",
+    sitemap: "https://sally-web-roan.vercel.app/sitemap.xml",
   };
 }
