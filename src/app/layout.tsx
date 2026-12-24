@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://sally-app.vercel.app"),
+  metadataBase: new URL("https://sally-web-roan.vercel.app"),
   title: {
     default: "Sally: Your Fasting Companion — Intermittent Fasting with AI",
     template: "%s | Sally Fasting App",
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://sally-app.vercel.app",
+    url: "https://sally-web-roan.vercel.app",
     siteName: "Sally: Your Fasting Companion",
     title: "Sally: Your Fasting Companion — Intermittent Fasting with AI",
     description:
