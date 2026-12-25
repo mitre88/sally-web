@@ -1,10 +1,14 @@
-"use client";
-
-import type { Metadata } from "next";
-import { useState } from "react";
+import { pageMetadata } from "../metadata";
+import FAQItem from "./FAQItem";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+
+export const metadata = pageMetadata(
+  "/support",
+  "Support",
+  "Find answers to common questions or get in touch with us."
+);
 
 const faqs = [
   {
@@ -59,55 +63,6 @@ const faqs = [
   },
 ];
 
-function FAQItem({
-  question,
-  answer,
-  index,
-}: {
-  question: string;
-  answer: string;
-  index: number;
-}) {
-  const [open, setOpen] = useState(index === 0);
-
-  return (
-    <div className="border-b border-sage-100 dark:border-sage-900/50 last:border-0">
-      <button
-        onClick={() => setOpen(!open)}
-        className="w-full text-left py-5 flex items-center justify-between gap-4 group"
-      >
-        <span className="font-medium text-gray-900 dark:text-gray-100 group-hover:text-sage-600 dark:group-hover:text-sage-400 transition-colors text-sm md:text-base">
-          {question}
-        </span>
-        <span
-          className={`flex-shrink-0 w-6 h-6 rounded-full border border-sage-300 dark:border-sage-700 flex items-center justify-center text-sage-500 transition-transform duration-200 ${
-            open ? "rotate-45" : ""
-          }`}
-        >
-          <svg
-            className="w-3 h-3"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2.5}
-              d="M12 5v14M5 12h14"
-            />
-          </svg>
-        </span>
-      </button>
-      {open && (
-        <div className="pb-5 text-sm text-gray-600 dark:text-gray-400 leading-relaxed whitespace-pre-line">
-          {answer}
-        </div>
-      )}
-    </div>
-  );
-}
-
 export default function SupportPage() {
   return (
     <div className="min-h-screen bg-cream-50 dark:bg-gray-950">
@@ -118,7 +73,7 @@ export default function SupportPage() {
           <div className="mb-12">
             <Link
               href="/"
-              className="text-sm text-sage-500 hover:text-sage-600 flex items-center gap-1 mb-6 transition-colors"
+              className="text-sm text-sage-700 dark:text-sage-300 hover:underline flex items-center gap-1 mb-6 transition-colors"
             >
               <svg
                 className="w-4 h-4"
@@ -135,13 +90,13 @@ export default function SupportPage() {
               </svg>
               Back to Home
             </Link>
-            <div className="inline-block text-xs font-semibold text-sage-500 uppercase tracking-widest mb-4 bg-sage-50 dark:bg-sage-900/30 px-4 py-2 rounded-full">
+            <div className="inline-block text-xs font-semibold text-sage-700 dark:text-sage-300 uppercase tracking-widest mb-4 bg-sage-50 dark:bg-sage-900/30 px-4 py-2 rounded-full">
               Help Center
             </div>
             <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-gray-50 tracking-tight mb-4">
               Support
             </h1>
-            <p className="text-gray-500 dark:text-gray-400 text-lg">
+            <p className="text-gray-600 dark:text-gray-400 text-lg">
               Find answers to common questions or get in touch with us.
             </p>
           </div>
@@ -153,26 +108,26 @@ export default function SupportPage() {
               className="p-6 rounded-2xl bg-white dark:bg-gray-900 border border-sage-200/40 dark:border-sage-800/30 hover:border-sage-300 dark:hover:border-sage-700 hover:shadow-lg transition-all duration-300 group"
             >
               <div className="text-2xl mb-3">✉️</div>
-              <h3 className="font-semibold text-gray-900 dark:text-gray-100 mb-1 group-hover:text-sage-600 dark:group-hover:text-sage-400 transition-colors">
+              <h2 className="font-semibold text-gray-900 dark:text-gray-100 mb-1 group-hover:text-sage-600 dark:group-hover:text-sage-400 transition-colors">
                 Email Support
-              </h3>
-              <p className="text-sm text-gray-500 dark:text-gray-400">
+              </h2>
+              <p className="text-sm text-gray-600 dark:text-gray-400">
                 support@sallyapp.io
               </p>
-              <p className="text-xs text-gray-400 dark:text-gray-500 mt-2">
+              <p className="text-xs text-gray-600 dark:text-gray-400 mt-2">
                 We typically respond within 24 hours
               </p>
             </a>
 
             <div className="p-6 rounded-2xl bg-white dark:bg-gray-900 border border-sage-200/40 dark:border-sage-800/30">
               <div className="text-2xl mb-3">📱</div>
-              <h3 className="font-semibold text-gray-900 dark:text-gray-100 mb-1">
+              <h2 className="font-semibold text-gray-900 dark:text-gray-100 mb-1">
                 App Version
-              </h3>
-              <p className="text-sm text-gray-500 dark:text-gray-400">
+              </h2>
+              <p className="text-sm text-gray-600 dark:text-gray-400">
                 Sally 1.0
               </p>
-              <p className="text-xs text-gray-400 dark:text-gray-500 mt-2">
+              <p className="text-xs text-gray-600 dark:text-gray-400 mt-2">
                 Requires iOS 18.0+ &middot; Apple Intelligence for Sally AI
               </p>
             </div>
@@ -206,7 +161,7 @@ export default function SupportPage() {
             </p>
             <div className="space-y-3 text-sm text-gray-600 dark:text-gray-400">
               <div className="flex items-start gap-3">
-                <span className="flex-shrink-0 w-5 h-5 rounded-full bg-sage-100 dark:bg-sage-900/50 flex items-center justify-center text-xs font-bold text-sage-600 dark:text-sage-400">
+                <span className="flex-shrink-0 w-5 h-5 rounded-full bg-sage-100 dark:bg-sage-900/50 flex items-center justify-center text-xs font-bold text-sage-700 dark:text-sage-300">
                   1
                 </span>
                 <span>
@@ -214,7 +169,7 @@ export default function SupportPage() {
                 </span>
               </div>
               <div className="flex items-start gap-3">
-                <span className="flex-shrink-0 w-5 h-5 rounded-full bg-sage-100 dark:bg-sage-900/50 flex items-center justify-center text-xs font-bold text-sage-600 dark:text-sage-400">
+                <span className="flex-shrink-0 w-5 h-5 rounded-full bg-sage-100 dark:bg-sage-900/50 flex items-center justify-center text-xs font-bold text-sage-700 dark:text-sage-300">
                   2
                 </span>
                 <span>
@@ -222,14 +177,14 @@ export default function SupportPage() {
                 </span>
               </div>
               <div className="flex items-start gap-3">
-                <span className="flex-shrink-0 w-5 h-5 rounded-full bg-sage-100 dark:bg-sage-900/50 flex items-center justify-center text-xs font-bold text-sage-600 dark:text-sage-400">
+                <span className="flex-shrink-0 w-5 h-5 rounded-full bg-sage-100 dark:bg-sage-900/50 flex items-center justify-center text-xs font-bold text-sage-700 dark:text-sage-300">
                   3
                 </span>
                 <span>
                   Email us at{" "}
                   <a
                     href="mailto:bugs@sallyapp.io"
-                    className="text-sage-500 hover:text-sage-600 transition-colors"
+                    className="text-sage-700 dark:text-sage-300 underline underline-offset-2"
                   >
                     bugs@sallyapp.io
                   </a>{" "}
@@ -245,9 +200,9 @@ export default function SupportPage() {
             <div className="flex items-start gap-3">
               <span className="text-xl flex-shrink-0 mt-0.5">⚠️</span>
               <div>
-                <h3 className="font-semibold text-amber-800 dark:text-amber-400 mb-2 text-sm">
+                <h2 className="font-semibold text-amber-800 dark:text-amber-400 mb-2 text-sm">
                   Medical Disclaimer
-                </h3>
+                </h2>
                 <p className="text-xs text-amber-700 dark:text-amber-500 leading-relaxed">
                   Sally is not a medical device and is not intended to diagnose,
                   treat, cure, or prevent any disease or health condition.

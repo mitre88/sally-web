@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { socialImage } from "./metadata";
 import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://sally-web-roan.vercel.app"),
+  alternates: { canonical: "/" },
   title: {
     default: "Sally: Your Fasting Companion — Intermittent Fasting with AI",
     template: "%s | Sally Fasting App",
@@ -36,14 +38,7 @@ export const metadata: Metadata = {
     title: "Sally: Your Fasting Companion — Intermittent Fasting with AI",
     description:
       "Science-backed intermittent fasting and sole water challenges with Sally, your on-device AI companion powered by Apple Intelligence.",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Sally: Your Fasting Companion",
-      },
-    ],
+    images: [socialImage],
   },
   twitter: {
     card: "summary_large_image",

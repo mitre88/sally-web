@@ -18,6 +18,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
 body {
@@ -45,5 +46,27 @@ body {
 
   .text-balance {
     text-wrap: balance;
+  }
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  /* Override inline reveal styles before hydration and intersection. */
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

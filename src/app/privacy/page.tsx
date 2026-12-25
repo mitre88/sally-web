@@ -1,13 +1,13 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../metadata";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy",
-  description:
-    "Sally App Privacy Policy. We are committed to protecting your privacy. Your health data stays on your device — always.",
-};
+export const metadata = pageMetadata(
+  "/privacy",
+  "Privacy Policy",
+  "Sally App Privacy Policy. We are committed to protecting your privacy. Your health data stays on your device — always."
+);
 
 export default function PrivacyPolicy() {
   return (
@@ -19,7 +19,7 @@ export default function PrivacyPolicy() {
           <div className="mb-12">
             <Link
               href="/"
-              className="text-sm text-sage-500 hover:text-sage-600 flex items-center gap-1 mb-6 transition-colors"
+              className="text-sm text-sage-700 dark:text-sage-300 hover:underline flex items-center gap-1 mb-6 transition-colors"
             >
               <svg
                 className="w-4 h-4"
@@ -36,13 +36,13 @@ export default function PrivacyPolicy() {
               </svg>
               Back to Home
             </Link>
-            <div className="inline-block text-xs font-semibold text-sage-500 uppercase tracking-widest mb-4 bg-sage-50 dark:bg-sage-900/30 px-4 py-2 rounded-full">
+            <div className="inline-block text-xs font-semibold text-sage-700 dark:text-sage-300 uppercase tracking-widest mb-4 bg-sage-50 dark:bg-sage-900/30 px-4 py-2 rounded-full">
               Legal
             </div>
             <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-gray-50 tracking-tight mb-4">
               Privacy Policy
             </h1>
-            <p className="text-gray-500 dark:text-gray-400 text-base">
+            <p className="text-gray-600 dark:text-gray-400 text-base">
               Effective Date: March 1, 2026 &middot; Last Updated: March 1, 2026
             </p>
           </div>
@@ -128,7 +128,7 @@ export default function PrivacyPolicy() {
                 by Apple&apos;s own privacy practices. For more information, see{" "}
                 <a
                   href="https://www.apple.com/legal/privacy/"
-                  className="text-sage-500 hover:text-sage-600 transition-colors"
+                  className="text-sage-700 dark:text-sage-300 underline underline-offset-2"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -295,7 +295,7 @@ export default function PrivacyPolicy() {
                   Email:{" "}
                   <a
                     href="mailto:privacy@sallyapp.io"
-                    className="text-sage-500 hover:text-sage-600 transition-colors"
+                    className="text-sage-700 dark:text-sage-300 underline underline-offset-2"
                   >
                     privacy@sallyapp.io
                   </a>
@@ -303,7 +303,7 @@ export default function PrivacyPolicy() {
                   Support:{" "}
                   <Link
                     href="/support"
-                    className="text-sage-500 hover:text-sage-600 transition-colors"
+                    className="text-sage-700 dark:text-sage-300 underline underline-offset-2"
                   >
                     sallyapp.io/support
                   </Link>

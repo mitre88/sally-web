@@ -111,20 +111,20 @@ const challenges = [
   {
     level: "Beginner",
     color: "from-mint-200 to-mint-300",
-    textColor: "text-sage-700",
+    textColor: "text-sage-900",
     protocols: ["12:12 Daily Fast", "14:10 Extended", "Sole Water Intro"],
     duration: "Week 1–2",
   },
   {
     level: "Intermediate",
     color: "from-sage-200 to-sage-300",
-    textColor: "text-sage-800",
+    textColor: "text-gray-900",
     protocols: ["16:8 Classic", "18:6 Extended", "24h One Meal"],
     duration: "Week 3–6",
   },
   {
     level: "Advanced",
-    color: "from-sage-400 to-sage-500",
+    color: "from-sage-600 to-sage-800",
     textColor: "text-white",
     protocols: ["36h Extended", "48h Cleanse", "72h Deep Fast"],
     duration: "Week 7+",
@@ -146,7 +146,7 @@ function FeatureCard({
   return (
     <div
       ref={ref}
-      className="group p-6 rounded-2xl bg-white/60 dark:bg-gray-900/60 border border-sage-200/40 dark:border-sage-800/30 hover:border-sage-300 dark:hover:border-sage-700 transition-all duration-300 hover:shadow-lg hover:-translate-y-1"
+      className="reveal group p-6 rounded-2xl bg-white/60 dark:bg-gray-900/60 border border-sage-200/40 dark:border-sage-800/30 hover:border-sage-300 dark:hover:border-sage-700 transition-all duration-300 hover:shadow-lg hover:-translate-y-1"
       style={{
         opacity: inView ? 1 : 0,
         transform: inView ? "translateY(0)" : "translateY(24px)",
@@ -157,7 +157,7 @@ function FeatureCard({
       <h3 className="font-semibold text-gray-900 dark:text-gray-100 mb-2 text-lg">
         {title}
       </h3>
-      <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
+      <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
         {description}
       </p>
     </div>
@@ -165,69 +165,59 @@ function FeatureCard({
 }
 
 export default function HomePage() {
-  const heroRef = useRef<HTMLDivElement>(null);
-  const [heroOpacity, setHeroOpacity] = useState(1);
+  return (
+    <>
+      <Navbar />
+      <HomeContent />
+      <Footer />
+    </>
+  );
+}
+
+function HomeContent() {
   const { ref: featuresRef, inView: featuresInView } = useInView();
   const { ref: scienceRef, inView: scienceInView } = useInView();
   const { ref: sallySectionRef, inView: sallySectionInView } = useInView();
   const { ref: challengesRef, inView: challengesInView } = useInView();
   const { ref: ctaRef, inView: ctaInView } = useInView();
 
-  useEffect(() => {
-    const handleScroll = () => {
-      if (heroRef.current) {
-        const scrollY = window.scrollY;
-        const heroHeight = heroRef.current.offsetHeight;
-        const opacity = Math.max(0, 1 - scrollY / (heroHeight * 0.5));
-        setHeroOpacity(opacity);
-      }
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
   return (
-    <div className="min-h-screen bg-cream-50 dark:bg-gray-950">
-      <Navbar />
-
+    <main className="min-h-screen">
       {/* Hero Section */}
       <section
-        ref={heroRef}
         className="relative min-h-screen flex flex-col items-center justify-center px-6 pt-24 pb-16 overflow-hidden"
-        style={{ opacity: heroOpacity }}
       >
         {/* Background gradients */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-sage-200/30 dark:bg-sage-900/20 rounded-full blur-3xl" />
-          <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-mint-200/30 dark:bg-mint-900/20 rounded-full blur-3xl" />
+          <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-mint-200/30 dark:bg-emerald-900/20 rounded-full blur-3xl" />
         </div>
 
         <div className="relative z-10 max-w-4xl mx-auto text-center">
           {/* Badge */}
-          <div className="inline-flex items-center gap-2 bg-white/70 dark:bg-gray-900/70 backdrop-blur-sm border border-sage-200/50 dark:border-sage-800/50 rounded-full px-4 py-2 text-xs font-medium text-sage-600 dark:text-sage-400 mb-8 shadow-sm">
-            <span className="w-1.5 h-1.5 bg-sage-400 rounded-full animate-pulse" />
+          <div className="inline-flex items-center gap-2 bg-white/70 dark:bg-gray-900/70 backdrop-blur-sm border border-sage-200/50 dark:border-sage-800/50 rounded-full px-4 py-2 text-xs font-medium text-sage-700 dark:text-sage-300 mb-8 shadow-sm">
+            <span className="w-1.5 h-1.5 bg-sage-400 rounded-full motion-safe:animate-pulse motion-safe:[animation-iteration-count:2]" />
             Powered by Apple Intelligence
           </div>
 
           {/* Headline */}
-          <h1 className="text-5xl md:text-7xl font-bold text-gray-900 dark:text-gray-50 leading-tight tracking-tight mb-6 text-balance">
+          <h1 className="text-[2.5rem] sm:text-5xl md:text-7xl font-bold text-gray-900 dark:text-gray-50 leading-tight tracking-tight mb-6 text-balance">
             Sally:{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-sage-500 to-mint-400">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-sage-700 to-[#378160] dark:from-sage-300 dark:to-mint-400">
               Your Fasting
             </span>{" "}
             Companion
           </h1>
 
-          <p className="text-xl md:text-2xl text-gray-500 dark:text-gray-400 max-w-2xl mx-auto leading-relaxed mb-10 text-balance">
+          <p className="text-xl md:text-2xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto leading-relaxed mb-10 text-balance">
             Science-backed intermittent fasting and sole water challenges with
             an AI companion that lives entirely on your device.
           </p>
 
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
-            <a
-              href="#"
-              className="flex items-center gap-3 bg-gray-900 dark:bg-gray-100 text-white dark:text-gray-900 hover:bg-gray-800 dark:hover:bg-white rounded-2xl px-7 py-4 font-medium transition-all duration-200 hover:shadow-xl hover:-translate-y-1 active:translate-y-0"
+            <div
+              className="flex items-center gap-3 bg-gray-900 dark:bg-gray-100 text-white dark:text-gray-900 rounded-2xl px-7 py-4 font-medium"
             >
               <svg
                 className="w-6 h-6"
@@ -240,11 +230,11 @@ export default function HomePage() {
                 <div className="text-xs opacity-70">Download on the</div>
                 <div className="text-sm font-semibold">App Store</div>
               </div>
-            </a>
+            </div>
 
             <a
               href="#features"
-              className="flex items-center gap-2 text-sage-600 dark:text-sage-400 hover:text-sage-700 dark:hover:text-sage-300 font-medium text-sm transition-colors"
+              className="flex items-center gap-2 text-sage-800 dark:text-sage-100 hover:underline font-medium text-sm transition-colors"
             >
               Learn more
               <svg
@@ -269,7 +259,7 @@ export default function HomePage() {
               {/* Screen content */}
               <div className="absolute inset-0 bg-gradient-to-b from-sage-50 to-cream-50 dark:from-gray-900 dark:to-gray-950 flex flex-col p-4">
                 {/* Status bar */}
-                <div className="flex justify-between items-center text-xs text-gray-400 mb-4">
+                <div className="flex justify-between items-center text-xs text-gray-600 dark:text-gray-400 mb-4">
                   <span>9:41</span>
                   <div className="flex items-center gap-1">
                     <div className="w-3 h-1.5 bg-gray-400 rounded-sm" />
@@ -280,13 +270,13 @@ export default function HomePage() {
                 {/* App content mockup */}
                 <div className="flex-1 flex flex-col items-center justify-center gap-3">
                   <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-sage-300 to-mint-300 flex items-center justify-center shadow-lg">
-                    <span className="text-white text-2xl font-bold">S</span>
+                    <span aria-hidden="true" className="text-gray-900 text-2xl font-bold">S</span>
                   </div>
                   <div className="text-center">
                     <div className="text-base font-bold text-gray-800 dark:text-gray-100">
                       16:8 Fast
                     </div>
-                    <div className="text-xs text-sage-500 mt-0.5">
+                    <div className="text-xs text-sage-700 dark:text-sage-300 mt-0.5">
                       14h 23m remaining
                     </div>
                   </div>
@@ -302,17 +292,17 @@ export default function HomePage() {
                         padding: "8px",
                       }}
                     />
-                    <div className="relative z-10 text-center">
+                    <div className="relative z-10 flex flex-col justify-center w-20 h-20 rounded-full bg-cream-50 dark:bg-gray-900 text-center">
                       <div className="text-lg font-bold text-gray-800 dark:text-gray-100">
                         65%
                       </div>
-                      <div className="text-xs text-gray-400">progress</div>
+                      <div className="text-xs text-gray-600 dark:text-gray-400">progress</div>
                     </div>
                   </div>
 
                   <div className="w-full mt-2 space-y-1.5">
                     <div className="h-7 rounded-xl bg-sage-100 dark:bg-sage-900/40 flex items-center px-3">
-                      <div className="text-xs text-sage-600 dark:text-sage-400 font-medium">
+                      <div className="text-xs text-sage-700 dark:text-sage-300 font-medium">
                         Ask Sally...
                       </div>
                     </div>
@@ -340,15 +330,15 @@ export default function HomePage() {
               transform: featuresInView ? "translateY(0)" : "translateY(32px)",
               transition: "opacity 0.6s ease, transform 0.6s ease",
             }}
-            className="text-center mb-16"
+            className="reveal text-center mb-16"
           >
-            <div className="inline-block text-xs font-semibold text-sage-500 dark:text-sage-400 uppercase tracking-widest mb-4 bg-sage-50 dark:bg-sage-900/30 px-4 py-2 rounded-full">
+            <div className="inline-block text-xs font-semibold text-sage-700 dark:text-sage-300 uppercase tracking-widest mb-4 bg-sage-50 dark:bg-sage-900/30 px-4 py-2 rounded-full">
               Everything you need
             </div>
             <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-gray-50 tracking-tight mb-4">
               Fasting, reimagined.
             </h2>
-            <p className="text-lg text-gray-500 dark:text-gray-400 max-w-xl mx-auto">
+            <p className="text-lg text-gray-600 dark:text-gray-400 max-w-xl mx-auto">
               Sally combines proven science with intelligent technology to make
               fasting safe, effective, and sustainable.
             </p>
@@ -375,15 +365,15 @@ export default function HomePage() {
               transform: scienceInView ? "translateY(0)" : "translateY(32px)",
               transition: "opacity 0.6s ease, transform 0.6s ease",
             }}
-            className="text-center mb-16"
+            className="reveal text-center mb-16"
           >
-            <div className="inline-block text-xs font-semibold text-sage-500 dark:text-sage-400 uppercase tracking-widest mb-4 bg-sage-50 dark:bg-sage-900/30 px-4 py-2 rounded-full">
+            <div className="inline-block text-xs font-semibold text-sage-700 dark:text-sage-300 uppercase tracking-widest mb-4 bg-sage-50 dark:bg-sage-900/30 px-4 py-2 rounded-full">
               Backed by research
             </div>
             <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-gray-50 tracking-tight mb-4">
               Not wellness trends. Science.
             </h2>
-            <p className="text-lg text-gray-500 dark:text-gray-400 max-w-xl mx-auto">
+            <p className="text-lg text-gray-600 dark:text-gray-400 max-w-xl mx-auto">
               Every feature in Sally is grounded in peer-reviewed research from
               leading journals and Nobel Prize-winning work.
             </p>
@@ -393,7 +383,7 @@ export default function HomePage() {
             {scienceCards.map((card, i) => (
               <div
                 key={i}
-                className="p-6 rounded-2xl bg-white/70 dark:bg-gray-900/70 border border-sage-200/40 dark:border-sage-800/30 hover:shadow-lg transition-all duration-300 group"
+                className="reveal p-6 rounded-2xl bg-white/70 dark:bg-gray-900/70 border border-sage-200/40 dark:border-sage-800/30 hover:shadow-lg transition-all duration-300 group"
                 style={{
                   opacity: scienceInView ? 1 : 0,
                   transform: scienceInView
@@ -403,9 +393,9 @@ export default function HomePage() {
                 }}
               >
                 <div className="flex items-start gap-3 mb-4">
-                  <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-sage-100 to-mint-200 dark:from-sage-900/50 dark:to-mint-900/50 flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-sage-100 to-mint-200 dark:from-sage-900/50 dark:to-emerald-900/50 flex items-center justify-center flex-shrink-0 mt-0.5">
                     <svg
-                      className="w-4 h-4 text-sage-600 dark:text-sage-400"
+                      className="w-4 h-4 text-sage-700 dark:text-sage-300"
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
@@ -422,7 +412,7 @@ export default function HomePage() {
                     <h3 className="font-semibold text-gray-900 dark:text-gray-100 text-sm">
                       {card.title}
                     </h3>
-                    <p className="text-xs text-sage-500 dark:text-sage-400 mt-0.5">
+                    <p className="text-xs text-sage-700 dark:text-sage-300 mt-0.5">
                       {card.journal}
                     </p>
                   </div>
@@ -430,7 +420,7 @@ export default function HomePage() {
                 <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed italic mb-3">
                   &ldquo;{card.quote}&rdquo;
                 </p>
-                <p className="text-xs text-gray-400 dark:text-gray-500 font-medium">
+                <p className="text-xs text-gray-600 dark:text-gray-400 font-medium">
                   — {card.author}
                 </p>
               </div>
@@ -444,25 +434,26 @@ export default function HomePage() {
         <div className="max-w-6xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
             <div
+              className="reveal"
               ref={sallySectionRef}
               style={{
                 opacity: sallySectionInView ? 1 : 0,
                 transform: sallySectionInView
                   ? "translateX(0)"
-                  : "translateX(-32px)",
+                  : "translateX(-20px)",
                 transition: "opacity 0.7s ease, transform 0.7s ease",
               }}
             >
-              <div className="inline-block text-xs font-semibold text-sage-500 dark:text-sage-400 uppercase tracking-widest mb-4 bg-sage-50 dark:bg-sage-900/30 px-4 py-2 rounded-full">
+              <div className="inline-block text-xs font-semibold text-sage-700 dark:text-sage-300 uppercase tracking-widest mb-4 bg-sage-50 dark:bg-sage-900/30 px-4 py-2 rounded-full">
                 Your AI companion
               </div>
               <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-gray-50 tracking-tight mb-6 leading-tight">
                 Meet{" "}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-sage-500 to-mint-400">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-sage-700 to-[#378160] dark:from-sage-300 dark:to-mint-400">
                   Sally
                 </span>
               </h2>
-              <p className="text-lg text-gray-500 dark:text-gray-400 leading-relaxed mb-6">
+              <p className="text-lg text-gray-600 dark:text-gray-400 leading-relaxed mb-6">
                 Sally is your personal AI fasting coach, built on Apple&apos;s
                 on-device Foundation Models framework. She understands your
                 goals, answers your questions, and keeps you on track — all
@@ -492,10 +483,10 @@ export default function HomePage() {
                       {item.icon}
                     </div>
                     <div>
-                      <h4 className="font-semibold text-gray-900 dark:text-gray-100 text-sm mb-0.5">
+                      <h3 className="font-semibold text-gray-900 dark:text-gray-100 text-sm mb-0.5">
                         {item.title}
-                      </h4>
-                      <p className="text-sm text-gray-500 dark:text-gray-400">
+                      </h3>
+                      <p className="text-sm text-gray-600 dark:text-gray-400">
                         {item.text}
                       </p>
                     </div>
@@ -510,22 +501,22 @@ export default function HomePage() {
                 opacity: sallySectionInView ? 1 : 0,
                 transform: sallySectionInView
                   ? "translateX(0)"
-                  : "translateX(32px)",
+                  : "translateX(20px)",
                 transition:
                   "opacity 0.7s ease 0.15s, transform 0.7s ease 0.15s",
               }}
-              className="relative"
+              className="reveal relative"
             >
               <div className="rounded-3xl bg-white/80 dark:bg-gray-900/80 border border-sage-200/40 dark:border-sage-800/30 shadow-2xl p-6 space-y-4">
                 <div className="flex items-center gap-3 pb-4 border-b border-sage-100 dark:border-sage-900/50">
                   <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-sage-300 to-mint-300 flex items-center justify-center shadow-md">
-                    <span className="text-white font-bold text-sm">S</span>
+                    <span aria-hidden="true" className="text-gray-900 font-bold text-sm">S</span>
                   </div>
                   <div>
                     <div className="font-semibold text-gray-900 dark:text-gray-100 text-sm">
                       Sally
                     </div>
-                    <div className="text-xs text-sage-500 flex items-center gap-1">
+                    <div className="text-xs text-sage-700 dark:text-sage-300 flex items-center gap-1">
                       <span className="w-1.5 h-1.5 bg-sage-400 rounded-full" />
                       On-device AI
                     </div>
@@ -534,14 +525,14 @@ export default function HomePage() {
 
                 <div className="space-y-3">
                   <div className="flex justify-end">
-                    <div className="bg-sage-400 text-white text-sm px-4 py-3 rounded-2xl rounded-tr-sm max-w-xs leading-relaxed">
+                    <div className="bg-sage-700 text-white text-sm px-4 py-3 rounded-2xl rounded-tr-sm max-w-xs leading-relaxed">
                       I feel dizzy during my 16:8 fast. Is that normal?
                     </div>
                   </div>
 
                   <div className="flex gap-3">
                     <div className="w-7 h-7 rounded-xl bg-gradient-to-br from-sage-300 to-mint-300 flex items-center justify-center flex-shrink-0 mt-0.5">
-                      <span className="text-white font-bold text-xs">S</span>
+                      <span aria-hidden="true" className="text-gray-900 font-bold text-xs">S</span>
                     </div>
                     <div className="bg-sage-50 dark:bg-gray-800 text-gray-700 dark:text-gray-300 text-sm px-4 py-3 rounded-2xl rounded-tl-sm max-w-xs leading-relaxed">
                       Dizziness in early fasting is common and usually related
@@ -552,30 +543,28 @@ export default function HomePage() {
                   </div>
 
                   <div className="flex justify-end">
-                    <div className="bg-sage-400 text-white text-sm px-4 py-3 rounded-2xl rounded-tr-sm max-w-xs leading-relaxed">
+                    <div className="bg-sage-700 text-white text-sm px-4 py-3 rounded-2xl rounded-tr-sm max-w-xs leading-relaxed">
                       Not yet! Reminding me is helpful.
                     </div>
                   </div>
 
                   <div className="flex gap-3">
                     <div className="w-7 h-7 rounded-xl bg-gradient-to-br from-sage-300 to-mint-300 flex items-center justify-center flex-shrink-0 mt-0.5">
-                      <span className="text-white font-bold text-xs">S</span>
+                      <span aria-hidden="true" className="text-gray-900 font-bold text-xs">S</span>
                     </div>
                     <div className="bg-sage-50 dark:bg-gray-800 text-gray-700 dark:text-gray-300 text-sm px-4 py-3 rounded-2xl rounded-tl-sm max-w-xs leading-relaxed">
                       I&apos;ll send you a reminder in 10 minutes. You&apos;re
                       doing great — 65% through your fast.{" "}
-                      <span className="text-sage-500">Keep going!</span>
+                      <span className="text-sage-700 dark:text-sage-300">Keep going!</span>
                     </div>
                   </div>
                 </div>
 
                 <div className="flex gap-3 pt-2">
-                  <input
-                    readOnly
-                    value="Ask Sally anything..."
-                    className="flex-1 bg-cream-100 dark:bg-gray-800 rounded-2xl px-4 py-3 text-sm text-gray-400 outline-none cursor-default"
-                  />
-                  <button className="w-10 h-10 rounded-xl bg-sage-400 flex items-center justify-center text-white shadow-sm">
+                  <span className="flex-1 bg-cream-100 dark:bg-gray-800 rounded-2xl px-4 py-3 text-sm text-gray-600 dark:text-gray-300">
+                    Ask Sally anything...
+                  </span>
+                  <span aria-hidden="true" className="shrink-0 w-10 h-10 rounded-xl bg-sage-400 flex items-center justify-center text-gray-900 shadow-sm">
                     <svg
                       className="w-4 h-4"
                       fill="none"
@@ -589,7 +578,7 @@ export default function HomePage() {
                         d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"
                       />
                     </svg>
-                  </button>
+                  </span>
                 </div>
               </div>
             </div>
@@ -610,15 +599,15 @@ export default function HomePage() {
               transform: challengesInView ? "translateY(0)" : "translateY(32px)",
               transition: "opacity 0.6s ease, transform 0.6s ease",
             }}
-            className="text-center mb-16"
+            className="reveal text-center mb-16"
           >
-            <div className="inline-block text-xs font-semibold text-sage-500 dark:text-sage-400 uppercase tracking-widest mb-4 bg-sage-50 dark:bg-sage-900/30 px-4 py-2 rounded-full">
+            <div className="inline-block text-xs font-semibold text-sage-700 dark:text-sage-300 uppercase tracking-widest mb-4 bg-sage-50 dark:bg-sage-900/30 px-4 py-2 rounded-full">
               Progressive protocols
             </div>
             <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-gray-50 tracking-tight mb-4">
               Your fasting journey.
             </h2>
-            <p className="text-lg text-gray-500 dark:text-gray-400 max-w-xl mx-auto">
+            <p className="text-lg text-gray-600 dark:text-gray-400 max-w-xl mx-auto">
               Nine structured protocols take you from your first 12-hour fast to
               an advanced 72-hour cleanse, safely and progressively.
             </p>
@@ -628,7 +617,7 @@ export default function HomePage() {
             {challenges.map((challenge, i) => (
               <div
                 key={i}
-                className="rounded-3xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
+                className="reveal rounded-3xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
                 style={{
                   opacity: challengesInView ? 1 : 0,
                   transform: challengesInView
@@ -640,10 +629,10 @@ export default function HomePage() {
                 <div
                   className={`p-8 bg-gradient-to-br ${challenge.color} ${challenge.textColor}`}
                 >
-                  <div className="text-xs font-semibold uppercase tracking-widest opacity-70 mb-2">
+                  <div className="text-xs font-semibold uppercase tracking-widest mb-2">
                     {challenge.duration}
                   </div>
-                  <div className="text-3xl font-bold mb-6">
+                  <div className="text-2xl lg:text-3xl font-bold mb-6">
                     {challenge.level}
                   </div>
                   <div className="space-y-2">
@@ -670,9 +659,9 @@ export default function HomePage() {
             transform: ctaInView ? "translateY(0)" : "translateY(32px)",
             transition: "opacity 0.6s ease, transform 0.6s ease",
           }}
-          className="max-w-3xl mx-auto text-center"
+          className="reveal max-w-3xl mx-auto text-center"
         >
-          <div className="rounded-3xl bg-gradient-to-br from-sage-400 to-mint-400 p-12 shadow-2xl text-white relative overflow-hidden">
+          <div className="rounded-3xl bg-gradient-to-br from-sage-400 to-mint-400 p-6 sm:p-12 shadow-2xl text-gray-950 relative overflow-hidden">
             <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent" />
             <div className="relative z-10">
               <div className="w-16 h-16 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center mx-auto mb-6 shadow-inner">
@@ -681,13 +670,12 @@ export default function HomePage() {
               <h2 className="text-3xl md:text-4xl font-bold mb-4 tracking-tight">
                 Start your fasting journey today.
               </h2>
-              <p className="text-lg opacity-80 mb-8 max-w-md mx-auto leading-relaxed">
+              <p className="text-lg mb-8 max-w-md mx-auto leading-relaxed">
                 Free to download. Science-backed protocols. Your data, your
                 device, always private.
               </p>
-              <a
-                href="#"
-                className="inline-flex items-center gap-3 bg-white text-gray-900 hover:bg-cream-50 rounded-2xl px-8 py-4 font-semibold transition-all duration-200 hover:shadow-2xl hover:-translate-y-1 active:translate-y-0"
+              <div
+                className="inline-flex items-center gap-3 bg-white text-gray-900 rounded-2xl px-8 py-4 font-semibold"
               >
                 <svg
                   className="w-6 h-6"
@@ -697,11 +685,11 @@ export default function HomePage() {
                   <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" />
                 </svg>
                 <div className="text-left">
-                  <div className="text-xs opacity-60">Download on the</div>
+                  <div className="text-xs text-gray-600">Download on the</div>
                   <div className="text-sm font-bold">App Store</div>
                 </div>
-              </a>
-              <div className="mt-6 flex items-center justify-center gap-2 text-sm opacity-60">
+              </div>
+              <div className="mt-6 flex items-center justify-center gap-2 text-sm">
                 <svg
                   className="w-4 h-4"
                   fill="none"
@@ -721,8 +709,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-
-      <Footer />
-    </div>
+    </main>
   );
 }
