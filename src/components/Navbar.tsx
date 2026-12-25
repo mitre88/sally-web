@@ -23,7 +23,7 @@ export default function Navbar() {
       <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2 group">
           <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-sage-400 to-mint-300 flex items-center justify-center shadow-sm group-hover:shadow-md transition-shadow">
-            <span className="text-white text-sm font-bold">S</span>
+            <span aria-hidden="true" className="text-gray-900 text-sm font-bold">S</span>
           </div>
           <span className="font-semibold text-gray-900 dark:text-gray-100 tracking-tight">
             Sally
@@ -32,37 +32,34 @@ export default function Navbar() {
 
         <div className="hidden md:flex items-center gap-8 text-sm text-gray-600 dark:text-gray-400">
           <Link
-            href="#features"
-            className="hover:text-sage-500 transition-colors"
+            href="/#features"
+            className="hover:text-sage-700 dark:hover:text-sage-300 transition-colors"
           >
             Features
           </Link>
           <Link
-            href="#science"
-            className="hover:text-sage-500 transition-colors"
+            href="/#science"
+            className="hover:text-sage-700 dark:hover:text-sage-300 transition-colors"
           >
             Science
           </Link>
           <Link
-            href="#meet-sally"
-            className="hover:text-sage-500 transition-colors"
+            href="/#meet-sally"
+            className="hover:text-sage-700 dark:hover:text-sage-300 transition-colors"
           >
             Meet Sally
           </Link>
           <Link
             href="/support"
-            className="hover:text-sage-500 transition-colors"
+            className="hover:text-sage-700 dark:hover:text-sage-300 transition-colors"
           >
             Support
           </Link>
         </div>
 
-        <a
-          href="#"
-          className="bg-sage-400 hover:bg-sage-500 text-white text-sm font-medium px-5 py-2.5 rounded-full transition-all duration-200 hover:shadow-md hover:-translate-y-px active:translate-y-0"
-        >
+        <span className="bg-sage-400 text-gray-900 text-sm font-medium px-5 py-2.5 rounded-full">
           Download
-        </a>
+        </span>
       </div>
     </nav>
   );
