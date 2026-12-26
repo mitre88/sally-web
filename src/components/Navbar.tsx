@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { APP_STORE_URL } from "@/lib/appStore";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -57,9 +58,15 @@ export default function Navbar() {
           </Link>
         </div>
 
-        <span className="bg-sage-400 text-gray-900 text-sm font-medium px-5 py-2.5 rounded-full">
+        <a
+          href={APP_STORE_URL}
+          aria-label="Download on the App Store"
+          target="_blank"
+          rel="noopener"
+          className="bg-sage-400 text-gray-900 text-sm font-medium px-5 py-2.5 rounded-full"
+        >
           Download
-        </span>
+        </a>
       </div>
     </nav>
   );

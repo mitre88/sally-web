@@ -49,7 +49,7 @@ const faqs = [
   {
     question: "What iOS version is required?",
     answer:
-      "Sally requires iOS 18.0 or later. The Sally AI assistant (Foundation Models feature) requires a device that supports Apple Intelligence — currently iPhone 15 Pro, iPhone 15 Pro Max, and iPhone 16 series or later. Core fasting tracking and sole water features are available on all supported iOS 18 devices.",
+      "Sally requires iOS 26.0 or later. The Sally AI assistant (Foundation Models feature) requires a device that supports Apple Intelligence — currently iPhone 15 Pro, iPhone 15 Pro Max, and iPhone 16 series or later. Core fasting tracking and sole water features are available on all supported iOS 26 devices.",
   },
   {
     question: "How do I delete my data?",
@@ -128,7 +128,7 @@ export default function SupportPage() {
                 Sally 1.0
               </p>
               <p className="text-xs text-gray-600 dark:text-gray-400 mt-2">
-                Requires iOS 18.0+ &middot; Apple Intelligence for Sally AI
+                Requires iOS 26.0+ &middot; Apple Intelligence for Sally AI
               </p>
             </div>
           </div>
