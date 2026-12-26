@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { APP_STORE_URL } from "@/lib/appStore";
 
 export default function Footer() {
   return (
@@ -41,7 +42,14 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                Download on App Store
+                <a
+                  href={APP_STORE_URL}
+                  target="_blank"
+                  rel="noopener"
+                  className="hover:text-sage-700 dark:hover:text-sage-300 transition-colors"
+                >
+                  Download on App Store
+                </a>
               </li>
             </ul>
           </div>
