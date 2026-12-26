@@ -82,10 +82,10 @@ export default function RootLayout({
               "@type": "SoftwareApplication",
               name: "Sally: Your Fasting Companion",
               applicationCategory: "HealthApplication",
-              operatingSystem: "iOS 18.0+",
+              operatingSystem: "iOS 26.0+",
               offers: {
                 "@type": "Offer",
-                price: "0",
+                price: "1.99",
                 priceCurrency: "USD",
               },
               description:
@@ -93,11 +93,6 @@ export default function RootLayout({
               author: {
                 "@type": "Organization",
                 name: "Sally App",
-              },
-              aggregateRating: {
-                "@type": "AggregateRating",
-                ratingValue: "4.9",
-                ratingCount: "128",
               },
             }),
           }}

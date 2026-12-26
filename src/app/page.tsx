@@ -658,8 +658,8 @@ function HomeContent() {
                 Start your fasting journey today.
               </h2>
               <p className="text-lg mb-8 max-w-md mx-auto leading-relaxed">
-                Free to download. Science-backed protocols. Your data, your
-                device, always private.
+                Science-backed protocols. Your data, your device, always
+                private.
               </p>
               <AppStoreBadge />
               <div className="mt-6 flex items-center justify-center gap-2 text-sm">
@@ -676,7 +676,7 @@ function HomeContent() {
                     d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
                   />
                 </svg>
-                iOS 18+ required. Requires device with Apple Intelligence support.
+                iOS 26+ required. Requires device with Apple Intelligence support.
               </div>
             </div>
           </div>
