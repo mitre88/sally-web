@@ -104,7 +104,7 @@ export default function SupportPage() {
           {/* Quick Contact Cards */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-16">
             <a
-              href="mailto:support@sallyapp.io"
+              href="mailto:bedr10_capacitacion@hotmail.com"
               className="p-6 rounded-2xl bg-white dark:bg-gray-900 border border-sage-200/40 dark:border-sage-800/30 hover:border-sage-300 dark:hover:border-sage-700 hover:shadow-lg transition-all duration-300 group"
             >
               <div className="text-2xl mb-3">✉️</div>
@@ -112,7 +112,7 @@ export default function SupportPage() {
                 Email Support
               </h2>
               <p className="text-sm text-gray-600 dark:text-gray-400">
-                support@sallyapp.io
+                bedr10_capacitacion@hotmail.com
               </p>
               <p className="text-xs text-gray-600 dark:text-gray-400 mt-2">
                 We typically respond within 24 hours
@@ -183,10 +183,10 @@ export default function SupportPage() {
                 <span>
                   Email us at{" "}
                   <a
-                    href="mailto:bugs@sallyapp.io"
+                    href="mailto:bedr10_capacitacion@hotmail.com"
                     className="text-sage-700 dark:text-sage-300 underline underline-offset-2"
                   >
-                    bugs@sallyapp.io
+                    bedr10_capacitacion@hotmail.com
                   </a>{" "}
                   with the subject &ldquo;Bug Report&rdquo; and a description of
                   what happened

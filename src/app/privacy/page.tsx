@@ -294,10 +294,10 @@ export default function PrivacyPolicy() {
                   <br />
                   Email:{" "}
                   <a
-                    href="mailto:privacy@sallyapp.io"
+                    href="mailto:bedr10_capacitacion@hotmail.com"
                     className="text-sage-700 dark:text-sage-300 underline underline-offset-2"
                   >
-                    privacy@sallyapp.io
+                    bedr10_capacitacion@hotmail.com
                   </a>
                   <br />
                   Support:{" "}

@@ -76,7 +76,7 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="mailto:support@sallyapp.io"
+                  href="mailto:bedr10_capacitacion@hotmail.com"
                   className="hover:text-sage-700 dark:hover:text-sage-300 transition-colors"
                 >
                   Contact Us
